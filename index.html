@@ -1,1 +1,427 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=aula/"><link rel="canonical" href="aula/"><title>Kobu-do Online</title></head><body style="background:#150f11"><a href="aula/" style="color:#f6f0ea">Abrir a página da aula</a></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kobu-do Online</title>
+<meta name="description" content="Aprenda o Kobu-do tradicional de Okinawa com o Sensei Lucas Higa, de onde você estiver. Aula nova toda semana, aula ao vivo todo mês e certificação por faixa.">
+<meta property="og:title" content="Kobu-do Online · Sensei Lucas Higa">
+<meta property="og:description" content="Karate e Kobu-do: duas asas, um voo. Treine com o Sensei Lucas Higa de onde você estiver.">
+<meta property="og:image" content="https://kobudo.klystudio.com.br/img/sensei.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- Meta Pixel: coloque o número do pixel em PIXEL_ID (deixe vazio para desligar) -->
+<script>
+var PIXEL_ID='';
+if(PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init',PIXEL_ID);fbq('track','PageView');}
+</script>
+<style>
+/* Layout: uma coluna estreita, pensada para quem chega pelo celular a partir da bio.
+   Identidade da página da aula: fundo escuro, título em serifada, destaque em coral itálico. */
+:root{
+  color-scheme:dark;
+  --fundo:#150f11; --fundo2:#211816; --relevo:#2a1f1c; --linha:rgba(255,255,255,.09);
+  --texto:#f6f0ea; --suave:#c9bdb1; --coral:#e8735f; --coral2:#f08a77; --ouro:#c9a46a; --tinta:#1b0f0c; --verde:#25d366;
+  --sombra:rgba(0,0,0,.34);
+  --serifa:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --coluna:600px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--fundo);scroll-behavior:smooth}
+body{background:var(--fundo);color:var(--texto);font-family:var(--sans);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--coral2)}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* Entrada ao rolar: só vale quando o script liga a classe .anima; sem script, tudo fica visível */
+.anima .rev{opacity:0;transform:translateY(64px) scale(.97);transition:opacity .9s ease,transform 1s cubic-bezier(.16,.8,.2,1)}
+.anima .rev.in{opacity:1;transform:none}
+
+.faixa{padding-block:46px}
+.faixa.clara{background:var(--fundo2);border-block:1px solid var(--linha)}
+/* Brilho suave nos cantos das faixas escuras, como na ficha técnica */
+.faixa:not(.luz){position:relative}
+.faixa:not(.luz)::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(340px 420px at 100% 0,rgba(120,38,30,.30),rgba(120,38,30,0) 70%),radial-gradient(290px 320px at 0 100%,rgba(70,45,30,.26),rgba(70,45,30,0) 70%)}
+/* Faixas de fundo claro: os mesmos componentes, com os tons trocados */
+.luz{--fundo2:#fbf6ef;--relevo:#ffffff;--linha:rgba(27,15,12,.14);--texto:#1b1412;--suave:#5a4c45;--coral:#cf4f39;--ouro:#8a6a2e;--sombra:rgba(70,35,20,.14);background:#f4efe8;color:var(--texto)}
+.luz.creme{background:#e9e0d5}
+.dentro{max-width:var(--coluna);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+.dentro.larga{max-width:920px}
+
+.topo{text-align:center;font-size:11px;font-weight:700;letter-spacing:.28em;color:var(--suave)}
+.topo b{color:var(--coral);margin:0 8px}
+.olho{font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ouro);text-align:center}
+h1,h2,.lema{font-family:var(--serifa);font-weight:400;text-align:center;text-wrap:balance;letter-spacing:-.005em;color:var(--texto)}
+h1,.lema{font-size:clamp(40px,10.5vw,60px);line-height:1.02}
+h2{font-size:clamp(36px,9vw,50px);line-height:1.05}
+h1 i,h2 i,.lema i{color:var(--coral)}
+h3{font-size:17px;font-weight:700;line-height:1.3}
+p{color:var(--suave)}
+p strong,li strong{color:var(--texto);font-weight:700}
+.centro{text-align:center;max-width:31em;margin-inline:auto;text-wrap:balance}
+.apoio{text-align:center;font-size:18px;line-height:1.4;color:var(--texto);margin-top:-4px}
+.apoio strong{color:var(--ouro);font-weight:700}
+.aguia{width:118px;margin:6px auto -4px}
+
+/* Abertura */
+.abre{padding-block:22px 40px}
+.hero-txt{display:flex;flex-direction:column;gap:18px;position:relative;z-index:2}
+.abre h1{font-size:clamp(30px,9.6vw,60px)}
+.abre h1 i{display:block;white-space:nowrap}
+.nb{white-space:nowrap}
+.heroi{position:relative;margin-top:calc(-12px - min(100vw - 40px,400px)*.058);margin-inline:-20px}
+.heroi>img{width:min(100%,446px);margin:0 auto}
+.heroi figcaption{position:absolute;left:20px;right:20px;bottom:0;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+.heroi .letreiro{width:min(100%,400px)}
+.online{margin-top:2px;font-size:15px;font-weight:700;letter-spacing:.62em;margin-right:-.62em;color:var(--ouro)}
+.com{margin-top:16px;font-family:var(--serifa);font-size:31px;line-height:1.05;color:#fff}
+.com em{font-family:var(--sans);font-style:normal;font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--ouro);margin-right:8px;vertical-align:middle}
+.dan{margin-top:6px;font-size:13px;letter-spacing:.04em;color:var(--suave)}
+
+/* Faixa do lema */
+.lema-faixa{align-items:center;gap:4px}
+.lema-faixa img{width:min(100%,430px);margin-bottom:6px}
+.par{font-size:16.5px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--suave);text-align:center}
+.lema-faixa .lema{font-size:clamp(46px,12.5vw,70px)}
+.sub{font-size:17.5px;line-height:1.5;margin-top:14px}
+
+.cta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:58px;padding:15px 18px;border-radius:14px;background:var(--coral);color:var(--tinta);text-decoration:none;text-align:center;font-weight:800;font-size:17px;letter-spacing:.01em;box-shadow:0 10px 28px rgba(232,115,95,.25);transition:transform .15s,background .15s}
+.cta:hover{background:var(--coral2);transform:translateY(-1px)}
+.cta small{font-weight:600;font-size:12.5px;opacity:.82}
+.cta.contorno{background:transparent;color:var(--texto);border:1.5px solid rgba(232,115,95,.7);box-shadow:none}
+.cta.contorno:hover{background:rgba(232,115,95,.12)}
+
+.foto{position:relative;border-radius:18px;overflow:hidden;background:#2a2220}
+.foto img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.tela{border-radius:14px;border:1px solid var(--linha);overflow:hidden}
+.mapa-box{position:relative;width:min(94%,400px);margin:2px auto}
+.mapa{width:100%}
+/* Luz que percorre o contorno do país quando o mapa entra na tela */
+.volta{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.volta path{fill:none;stroke:#fff0d6;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:150 850;stroke-dashoffset:1000;opacity:0;filter:drop-shadow(0 0 6px rgba(255,240,214,.95)) drop-shadow(0 0 16px rgba(255,214,150,.6))}
+.anima .mapa-box.in .volta path{animation:volta 4.4s .8s cubic-bezier(.45,.05,.3,1) 1 both}
+@keyframes volta{0%{stroke-dashoffset:1000;opacity:0}6%{opacity:1}90%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.versos{text-align:center;color:var(--texto)}
+.versos small{display:block;margin-bottom:6px;font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro)}
+.versos span{display:block;white-space:nowrap;font-family:var(--serifa);font-size:clamp(25px,6.9vw,32px);line-height:1.14}
+.versos i{color:var(--coral)}
+.nota{font-size:12.5px;color:var(--suave);text-align:center;line-height:1.5}
+
+/* O que você recebe: um cartão em relevo para cada item */
+.itens{list-style:none;display:grid;gap:12px}
+.itens li{background:linear-gradient(180deg,var(--relevo),var(--fundo2));border:1px solid var(--linha);border-radius:16px;padding:20px 20px 18px;box-shadow:0 14px 28px var(--sombra);text-align:center}
+.itens h3{font-family:var(--serifa);font-weight:400;font-size:29px;line-height:1.08;color:var(--texto)}
+.itens h3 i{color:var(--coral)}
+.itens p{margin-top:6px;font-size:15.5px;line-height:1.45}
+ol.itens{counter-reset:p}
+ol.itens li{counter-increment:p}
+ol.itens li::before{content:counter(p);display:grid;place-items:center;width:32px;height:32px;margin:0 auto 10px;border-radius:50%;border:1.5px solid var(--ouro);color:var(--ouro);font-weight:700;font-size:14px}
+
+.leva{background:linear-gradient(180deg,var(--relevo),var(--fundo));border:1px solid var(--linha);border-top-color:rgba(255,255,255,.16);border-radius:18px;padding:22px 20px;box-shadow:0 14px 28px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:14px;max-width:var(--coluna);margin-inline:auto;width:100%}
+
+.lista{list-style:none;display:grid;gap:11px}
+.lista{gap:0}
+.lista li{display:grid;grid-template-columns:26px 1fr;gap:14px;align-items:start;padding:15px 0;border-top:1px solid var(--linha);color:var(--texto);font-family:var(--serifa);font-weight:400;font-size:26px;line-height:1.1}
+.lista li:first-child{border-top:0;padding-top:4px}
+.lista li:last-child{padding-bottom:4px}
+.lista li i{color:var(--coral)}
+.lista small{display:block;margin-top:7px;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ouro);line-height:1.4}
+.lista li::before{content:'';margin-top:2px;width:26px;height:26px;border-radius:50%;background:rgba(232,115,95,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.8 12.6l3.4 3.4 7-7.6' fill='none' stroke='%23e8735f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+
+
+.dans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.dans div{display:flex;flex-direction:column;justify-content:flex-end;background:var(--fundo2);border:1px solid var(--linha);border-radius:14px;padding:12px 4px 12px}
+.dans b{display:block;font-family:var(--serifa);font-weight:400;font-size:clamp(27px,8.2vw,34px);line-height:1;color:var(--coral);white-space:nowrap}
+.dans b em{display:block;margin-bottom:3px;font-style:normal;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+.dans small{display:block;margin-top:6px;font-size:clamp(9.5px,2.9vw,11px);font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:var(--texto)}
+.fala{font-family:var(--serifa);font-size:25px;line-height:1.25;color:var(--texto);text-align:center;text-wrap:balance}
+.fala i{color:var(--coral)}
+.assina{text-align:center;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ouro)}
+
+
+.planos{display:grid;gap:16px;align-items:stretch}
+.plano{display:flex;flex-direction:column;gap:12px;background:var(--fundo);border:1px solid var(--linha);border-radius:20px;padding:24px 22px;text-align:center}
+.plano.destaque{border:1.5px solid var(--coral);background:linear-gradient(180deg,rgba(232,115,95,.12),rgba(232,115,95,0) 46%),var(--fundo)}
+.selo{align-self:center;padding:6px 14px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(232,115,95,.16);border:1px solid rgba(232,115,95,.55);color:#ffd9cf}
+.selo.neutro{background:transparent;border-color:var(--linha);color:var(--suave)}
+.plano h3{font-family:var(--serifa);font-weight:400;font-size:27px;line-height:1.1}
+.preco{display:flex;align-items:baseline;justify-content:center;gap:8px;font-variant-numeric:tabular-nums}
+.preco span{font-size:16px;color:var(--suave)}
+.preco b{font-family:var(--serifa);font-weight:400;font-size:70px;line-height:1;color:var(--texto)}
+.plano.destaque .preco b{color:var(--coral)}
+.plano .ou{font-size:15px}
+.plano .cta{margin-top:auto}
+
+/* Garantia */
+.garantia{align-items:center;gap:0;text-align:center}
+.garantia .g1{font-family:var(--serifa);font-size:clamp(64px,17vw,96px);line-height:.95;color:var(--texto)}
+.garantia .g2{font-family:var(--serifa);font-style:italic;font-size:clamp(84px,23vw,128px);line-height:.95;color:var(--coral);font-variant-numeric:lining-nums}
+.garantia .g3{margin-top:14px;padding:8px 20px;border:1.5px solid var(--ouro);border-radius:99px;font-size:14px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--ouro)}
+.garantia p{margin-top:20px}
+
+details{border-top:1px solid var(--linha)}
+details:last-of-type{border-bottom:1px solid var(--linha)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;font-weight:700;font-size:16px;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';flex:none;font-family:var(--serifa);font-size:28px;line-height:1;color:var(--coral)}
+details[open] summary::after{content:'–'}
+details p{padding:0 0 18px;font-size:15.5px}
+.faq{display:block}
+
+footer{padding-block:40px 120px;text-align:center;border-top:1px solid var(--linha)}
+footer .aguia{width:210px;margin:0 auto 6px}
+footer .assin{font-size:13px;margin-top:14px}
+
+/* Botões que acompanham a rolagem */
+.fixo{position:fixed;left:0;right:0;bottom:0;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(21,15,17,0),var(--fundo) 34%);display:none;z-index:5}
+.fixo .cta{max-width:var(--coluna);margin:0 auto;min-height:52px;padding:12px;font-size:15.5px}
+.fixo.ver{display:block}
+.zap{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:6;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--verde);box-shadow:0 10px 24px rgba(0,0,0,.45);transition:transform .15s,bottom .2s}
+.zap:hover{transform:scale(1.06)}
+.zap svg{width:32px;height:32px;fill:#fff}
+.zap.sobe{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+
+@media (min-width:860px){
+  .faixa{padding-block:66px}
+  .faixa:not(.luz)::before{background:radial-gradient(620px 480px at 100% 0,rgba(120,38,30,.30),rgba(120,38,30,0) 70%),radial-gradient(520px 380px at 0 100%,rgba(70,45,30,.26),rgba(70,45,30,0) 70%)}
+  .abre{padding-block:34px 60px}
+  .abre>.dentro{max-width:980px;display:grid;grid-template-columns:1fr 400px;grid-template-areas:"txt fig" "cta fig";column-gap:56px;row-gap:26px;align-items:center}
+  .hero-txt{grid-area:txt;align-self:end}
+  .abre h1{font-size:clamp(34px,4.2vw,54px)}
+  .heroi{grid-area:fig;margin-top:0}
+  .abre .cta{grid-area:cta;align-self:start;max-width:420px;margin-inline:auto}
+  .itens{grid-template-columns:repeat(3,1fr);gap:14px}
+  .itens.dois{grid-template-columns:repeat(2,1fr)}
+  .planos{grid-template-columns:1fr 1fr}
+  footer{padding-bottom:56px}
+  .fixo.ver{display:none}
+  .zap.sobe{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+}
+</style>
+</head>
+<body>
+
+<section class="faixa abre">
+  <div class="dentro">
+    <div class="hero-txt">
+      <p class="topo">COMUNIDADE VIP <b>•</b> KOBU-DO ON-LINE</p>
+      <h1>Tenha um diferencial <i>como atleta ou professor.</i></h1>
+    </div>
+    <figure class="heroi">
+      <img src="img/sensei-hero-fumaca.jpg" width="914" height="1200" alt="Sensei Lucas Higa de frente, segurando o nunchaku">
+      <figcaption>
+        <img class="letreiro" src="img/kobudo-letreiro.png" width="562" height="182" alt="Kobu-do">
+        <span class="online">ONLINE</span>
+        <span class="com"><em>com</em>Sensei Lucas Higa</span>
+        <span class="dan">5º Dan de Karate · 3º Dan de Kobu-do</span>
+      </figcaption>
+    </figure>
+    <a class="cta" id="cta" href="#oferta">QUERO PARTICIPAR</a>
+  </div>
+</section>
+
+<section class="faixa luz creme">
+  <div class="dentro lema-faixa">
+    <img src="img/aguia-clara.jpg" width="1200" height="674" alt="Águia de asas abertas, com as armas do Kobu-do em uma das asas, diante de um círculo laranja">
+    <p class="par">Karate e Kobu-do</p>
+    <p class="lema">Duas asas, <i>um voo.</i></p>
+    <p class="sub centro">Aprenda o Kobu-do tradicional de Okinawa<br>com o <strong>Sensei Lucas Higa</strong>,<br>de onde você estiver.</p>
+  </div>
+</section>
+
+<section class="faixa">
+  <div class="dentro">
+    <p class="olho">O primeiro obstáculo</p>
+    <h2>Não tem <span class="nb">Kobu-do</span> <i>perto de você?</i></h2>
+    <p class="centro">Quantas academias de karate existem na sua cidade? E quantas também ensinam Kobu-do?</p>
+    <p class="centro">O Kobu-do Online leva a tradicional arte marcial antiga e o acompanhamento do Sensei<br><span class="nb">para onde você estiver.</span></p>
+  </div>
+</section>
+
+<section class="faixa luz">
+  <div class="dentro larga">
+    <p class="olho">Para quem é</p>
+    <h2>Feito para quem <i>já vive o karate</i></h2>
+    <ul class="itens">
+      <li><h3>Graduados <i>de qualquer estilo</i></h3><p>Pensado para praticantes graduados de karate. No Kobu-do, você começa do zero.</p></li>
+      <li><h3><i>Atletas</i></h3><p>Some ao seu karate uma arte antiga e tenha mais uma modalidade para competir.</p></li>
+      <li><h3>Professores <i>e donos de dojô</i></h3><p>Leve um diferencial para as suas aulas e para a reputação do seu dojô.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="faixa">
+  <div class="dentro larga">
+    <p class="olho">O que você recebe</p>
+    <h2>Acesso total à plataforma, <i>com o conteúdo completo, passo a passo</i></h2>
+    <p class="apoio"><strong>1 ano inteiro</strong> com acompanhamento</p>
+    <img class="tela" src="img/plataforma.jpg" width="1400" height="770" alt="Área de membros do Kobu-do Online no computador, notebook, tablet e celular" style="max-width:var(--coluna);margin-inline:auto;width:100%">
+    <ul class="itens">
+      <li><h3>Aula nova <i>toda semana</i></h3><p>Assista quando quiser e repita<br><span class="nb">quantas vezes quiser.</span></p></li>
+      <li><h3>Aula ao vivo <i>todo mês</i></h3><p>Treine em grupo com o Sensei e tire suas dúvidas. A aula fica gravada.</p></li>
+      <li><h3>Grupo fechado <i>de alunos</i></h3><p>Dúvidas técnicas direto com o Sensei,<br><span class="nb">no WhatsApp.</span></p></li>
+      <li><h3>Certificação <i>por faixa</i></h3><p>Com exames de graduação reais,<br><span class="nb">válida em todo o Brasil.</span></p></li>
+      <li><h3>12 meses de <i>acesso total</i></h3><p>Todo o conteúdo do Kobu-do I.</p></li>
+      <li><h3>Garantia de <i>7 dias</i></h3><p>Conheça as aulas. Se mudar de ideia, peça o reembolso.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="faixa luz creme">
+  <div class="dentro">
+    <p class="olho">Quem é o</p>
+    <h2 style="font-size:clamp(46px,12vw,62px);margin-top:-8px">Sensei <i>Lucas Higa</i></h2>
+    <figure class="foto"><img src="img/sensei-retrato.jpg" width="900" height="1125" alt="Sensei Lucas Higa sorrindo, sentado em seiza no dojô"></figure>
+    <div class="dans">
+      <div><b>5º Dan</b><small>Karate</small></div>
+      <div><b>3º Dan</b><small>Kobu-do</small></div>
+      <div><b><em>mais de</em>30 anos</b><small>de prática</small></div>
+    </div>
+    <p class="centro">Praticante do estilo <strong>Shorin-ryu</strong>, da escola <strong>Shinshukan</strong>, com formação como <strong>educador físico</strong>. Filho do <strong>Sensei Nelson Higa</strong>, 8º Dan e aluno do <strong>Mestre Shinzato</strong>.</p>
+    <p class="centro">Iniciou no Karate por volta dos 3 anos de idade, acompanhando as aulas do pai.</p>
+    <p class="fala">“Para mim, o Karate e o <span class="nb">Kobu-do</span> são duas asas de um mesmo voo: <i>um completa o outro.</i>”</p>
+    <p class="assina">Sensei Lucas Higa</p>
+  </div>
+</section>
+
+<section class="faixa">
+  <div class="dentro">
+    <p class="olho">Para todo o Brasil</p>
+    <h2>A distância não é mais <i>um obstáculo</i></h2>
+    <div class="mapa-box"><img class="mapa" src="img/mapa-brasil.png" width="1059" height="1191" alt="Mapa do Brasil com pontos marcados em todas as regiões"><svg class="volta" viewBox="0 0 1059 1191" aria-hidden="true"><path pathLength="1000" d="M1024 375 L1012 319 L1007 316 L986 314 L963 307 L954 299 L933 269 L933 251 L925 233 L913 222 L892 216 L878 219 L857 219 L844 241 L813 230 L795 244 L784 247 L784 243 L792 233 L787 217 L787 208 L783 207 L775 217 L768 208 L746 193 L726 183 L702 182 L678 211 L670 217 L667 209 L659 209 L657 206 L683 190 L689 173 L685 169 L657 164 L650 153 L647 153 L633 166 L631 175 L625 175 L619 181 L611 179 L640 145 L650 127 L650 121 L639 110 L632 111 L629 107 L628 74 L622 53 L615 51 L607 64 L596 72 L591 89 L576 106 L568 106 L562 100 L540 105 L530 92 L524 91 L514 95 L498 96 L496 101 L502 106 L501 109 L473 109 L454 116 L440 117 L434 121 L428 130 L425 130 L416 116 L418 95 L413 95 L409 91 L408 71 L404 67 L408 59 L408 47 L398 37 L395 21 L388 18 L378 21 L374 35 L363 47 L350 47 L341 51 L320 50 L314 54 L314 62 L307 64 L297 56 L280 50 L275 51 L282 75 L282 96 L285 100 L296 100 L300 103 L292 109 L275 116 L269 123 L244 137 L236 136 L223 140 L212 136 L206 129 L201 113 L196 107 L188 107 L179 115 L139 114 L136 117 L136 130 L142 134 L148 133 L153 138 L149 141 L139 140 L135 142 L129 153 L131 164 L139 172 L142 190 L132 223 L131 237 L123 266 L119 268 L112 263 L103 262 L83 271 L71 272 L54 284 L46 295 L40 317 L28 326 L28 336 L18 344 L18 349 L30 370 L34 388 L38 395 L48 400 L63 415 L71 416 L92 400 L98 400 L90 423 L93 438 L97 441 L150 442 L173 430 L179 420 L201 409 L207 399 L222 406 L226 411 L232 410 L228 461 L241 480 L246 484 L257 483 L283 493 L313 511 L336 513 L345 523 L346 532 L350 537 L350 545 L344 560 L352 585 L372 585 L382 588 L393 581 L398 583 L391 594 L390 600 L400 613 L403 626 L410 633 L411 642 L382 681 L390 707 L387 747 L391 751 L411 753 L432 750 L447 756 L452 771 L451 789 L455 800 L460 803 L470 800 L479 806 L487 806 L480 820 L478 845 L481 849 L496 851 L495 868 L498 881 L493 898 L485 911 L466 925 L445 936 L406 975 L392 986 L390 992 L398 1001 L407 995 L418 996 L427 1004 L437 1021 L448 1022 L462 1037 L464 1090 L469 1108 L469 1132 L472 1151 L483 1168 L490 1170 L500 1161 L514 1154 L532 1132 L534 1125 L531 1118 L540 1099 L542 1089 L547 1082 L549 1067 L562 1043 L580 1028 L586 1019 L607 999 L614 988 L617 958 L629 943 L639 921 L636 878 L633 873 L627 870 L640 861 L647 849 L664 831 L695 816 L706 807 L728 805 L734 795 L749 783 L777 777 L803 779 L820 760 L830 755 L832 734 L840 727 L856 703 L858 688 L867 664 L883 648 L884 636 L898 601 L900 590 L905 584 L906 564 L919 518 L930 514 L938 514 L946 502 L955 479 L981 456 L988 454 L993 449 L997 437 L1012 424 L1020 403 Z"/></svg></div>
+    <p class="versos"><small>Treine Kobu-do com</small><span>Sensei Lucas Higa,</span><span><i>de onde você estiver.</i></span></p>
+    <p class="versos"><small>Venha fazer parte da</small><span>Comunidade VIP <i>Kobu-do Online.</i></span></p>
+    <a class="cta" href="#oferta">QUERO PARTICIPAR</a>
+  </div>
+</section>
+
+<section class="faixa luz">
+  <div class="dentro larga">
+    <h2>Como <i>funciona?</i></h2>
+    <p class="olho">Do primeiro acesso ao exame de faixa</p>
+    <ol class="itens dois">
+      <li><h3>Acesso <i>imediato</i> ao conteúdo</h3><p>O acesso chega no e-mail cadastrado assim que você faz a inscrição.</p></li>
+      <li><h3>Grupo VIP <i>de alunos</i></h3><p>Você recebe os avisos das aulas gravadas e ao vivo, tira dúvidas direto com o Sensei e troca experiências com alunos de várias regiões do Brasil.</p></li>
+      <li><h3>Treine <i>no seu ritmo</i></h3><p>As aulas ficam disponíveis para você treinar quando quiser e rever quantas vezes precisar.</p></li>
+      <li><h3>Exame de graduação<br><i>conforme o seu progresso</i></h3><p>Sua evolução é acompanhada diretamente pelo Sensei, por vídeos e correções. Ele mesmo marca o exame quando você estiver pronto. Respeitando os princípios do Budô, assim como no Karate, há um tempo mínimo para graduar em cada faixa.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="faixa clara" id="oferta">
+  <div class="dentro larga">
+    <p class="olho">Inscrição</p>
+    <h2>O que <i>você leva</i></h2>
+    <div class="leva">
+      <ul class="lista">
+        <li><span>Aula nova <i>toda semana</i></span></li>
+        <li><span>Aula ao vivo <i>todo mês</i><small>com o Sensei Lucas Higa</small></span></li>
+        <li><span>Grupo VIP <i>exclusivo para alunos</i><small>dúvidas direto com o Sensei</small></span></li>
+        <li><span>Certificação <i>por faixa</i><small>válida em todo o Brasil</small></span></li>
+        <li><span>12 meses de <i>acesso total</i><small>todo o conteúdo do Kobu-do I</small></span></li>
+        <li><span>Garantia de <i>7 dias</i></span></li>
+      </ul>
+    </div>
+    <h2 style="margin-top:22px">Escolha como <i>começar</i></h2>
+    <div class="planos">
+      <article class="plano destaque">
+        <span class="selo">Somente para os 20 primeiros alunos</span>
+        <h3>Anual no cartão ou no Pix</h3>
+        <div class="preco"><span>12x de</span><b>R$ 47</b></div>
+        <p class="ou">ou <strong>R$ 454,40</strong> à vista no Pix</p>
+        <a class="cta" data-plano="Anual 12x 47" href="https://pay.kiwify.com.br/sGOapzU" rel="noopener">QUERO A PROMOÇÃO ANUAL</a>
+        <p class="nota">Condição válida por tempo limitado.</p>
+      </article>
+      <article class="plano">
+        <span class="selo neutro">Sem cartão de crédito?</span>
+        <h3>Assinatura mensal</h3>
+        <div class="preco"><span>12x de</span><b>R$ 67</b></div>
+        <p class="ou">uma cobrança por mês, no <strong>Pix ou boleto</strong></p>
+        <a class="cta contorno" data-plano="Mensal 67" id="link-mensal" href="https://pay.kiwify.com.br/bOyvMg9" rel="noopener">QUERO ASSINATURA MENSAL</a>
+      </article>
+    </div>
+    <p class="nota">As taxas dos exames de faixa são à parte e não estão incluídas no valor do curso.</p>
+  </div>
+</section>
+
+<section class="faixa">
+  <div class="dentro garantia">
+    <span class="g1">Garantia</span>
+    <span class="g2">7 dias</span>
+    <span class="g3">Incondicional</span>
+    <p class="centro">Entre, conheça a plataforma e as aulas.<br>Se mudar de ideia dentro desse prazo,<br>é só pedir o reembolso.</p>
+  </div>
+</section>
+
+<section class="faixa luz">
+  <div class="dentro faq">
+    <h2 style="margin-bottom:24px">Perguntas <i>frequentes</i></h2>
+    <details><summary>As aulas são ao vivo ou gravadas?</summary><p>As duas coisas. Toda semana entra uma aula gravada nova na plataforma. Uma vez por mês, o Sensei faz uma aula ao vivo com a turma, que também fica gravada.</p></details>
+    <details><summary>Preciso ter as armas para começar?</summary><p>Não. Dá para começar adaptando. No módulo "Comece por aqui", você encontra as fichas técnicas de adaptação do bô e do nunchaku, feitas com materiais simples.</p></details>
+    <details><summary>Treino outro estilo de karate. Posso fazer?</summary><p>Pode. O curso foi pensado para graduados de qualquer estilo de karate, e no Kobu-do você começa do zero.</p></details>
+    <details><summary>Como funciona a graduação?</summary><p>O Sensei acompanha a sua evolução e marca o exame quando você estiver pronto. Assim como no Karate, há um tempo mínimo para graduar em cada faixa. O exame é feito ao vivo, online, com o Sensei, e você recebe o certificado da faixa.</p></details>
+    <details><summary>Os exames de faixa estão incluídos?</summary><p>Não. As taxas de exame são à parte e não entram no valor do curso.</p></details>
+    <details><summary>Por quanto tempo tenho acesso?</summary><p>Por 12 meses, a partir da inscrição, com todo o conteúdo do Kobu-do I.</p></details>
+    <details><summary>Não tenho cartão de crédito. Como faço?</summary><p>Você pode pagar à vista no Pix ou escolher a assinatura mensal, com uma cobrança por mês no Pix ou boleto.</p></details>
+    <details><summary>Tem idade mínima?</summary><p>Sim, a partir de 15 anos. Para menores de idade, a compra é feita pelo responsável.</p></details>
+    <a class="cta" href="#oferta" style="margin-top:26px">QUERO PARTICIPAR</a>
+  </div>
+</section>
+
+<footer class="faixa">
+  <div class="dentro lema-faixa">
+    <img class="aguia" src="img/aguia.png" width="360" height="300" alt="" aria-hidden="true">
+    <p class="par">Karate e Kobu-do</p>
+    <p class="lema">Duas asas, <i>um voo.</i></p>
+    <p class="assin">Sensei Lucas Higa · Comunidade VIP Kobu-do On-line</p>
+  </div>
+</footer>
+
+<div class="fixo" id="fixo"><a class="cta" href="#oferta">QUERO PARTICIPAR</a></div>
+<a class="zap" id="zap" href="#" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.800 2 6.800L3 29l6.700-2c1.900 1 4 1.600 6.300 1.600 7.200 0 13-5.700 13-12.800S23.200 3 16 3zm0 23.300c-2 0-3.900-.6-5.500-1.600l-.4-.2-4 1.200 1.200-3.800-.3-.4c-1.100-1.700-1.700-3.700-1.700-5.700C5.300 10 10.100 5.300 16 5.300S26.700 10 26.700 15.800 21.900 26.300 16 26.300zm5.900-7.800c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.2-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.1-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200-.2-.3 0-.5.100-.7.100-.1.300-.4.500-.6.200-.2.200-.3.300-.5.100-.2.100-.4 0-.6-.1-.2-.7-1.700-1-2.300-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400-.3.300-1.200 1.100-1.200 2.800s1.200 3.200 1.400 3.500c.2.200 2.400 3.700 5.900 5.100.8.400 1.500.6 2 .7.800.300 1.600.200 2.200.100.7-.1 1.900-.8 2.200-1.500.3-.7.300-1.400.200-1.500-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+<script>
+// WhatsApp para dúvidas: só os números, com 55 e DDD (ex.: '5513999999999').
+var WHATSAPP='5513991911566';
+var MSG_WHATSAPP='Olá! Vim pela página do Kobu-do Online e quero tirar uma dúvida.';
+var zap=document.getElementById('zap');
+if(WHATSAPP){zap.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(MSG_WHATSAPP);zap.target='_blank';}
+// Link da assinatura mensal de R$ 67 na Kiwify (preencher quando o plano for criado).
+var LINK_MENSAL='https://pay.kiwify.com.br/bOyvMg9';
+var mensal=document.getElementById('link-mensal');
+if(LINK_MENSAL){mensal.href=LINK_MENSAL;}
+// Clique em um botão de pagamento = InitiateCheckout no pixel
+document.querySelectorAll('.cta[data-plano]').forEach(function(a){a.addEventListener('click',function(){try{if(window.fbq)fbq('track','InitiateCheckout',{content_name:a.getAttribute('data-plano')});}catch(e){}});});
+zap.addEventListener('click',function(){try{if(window.fbq)fbq('track','Contact');}catch(e){}});
+// Entrada ao rolar: cada bloco sobe e aparece quando entra na tela
+(function(){
+  if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+  var alvos=[];
+  document.querySelectorAll('section .dentro, footer .dentro').forEach(function(d){
+    Array.prototype.forEach.call(d.children,function(el){
+      if(el.matches('.itens,.planos,.dans')){Array.prototype.forEach.call(el.children,function(li,i){li.style.transitionDelay=(i%3*160)+'ms';alvos.push(li);});}
+      else if(el.matches('.hero-txt')){Array.prototype.forEach.call(el.children,function(x){alvos.push(x);});}
+      else alvos.push(el);
+    });
+  });
+  var alt=window.innerHeight||800;
+  alvos.forEach(function(el){el.classList.add('rev');if(el.getBoundingClientRect().top<alt*.92)el.classList.add('in');});
+  document.documentElement.classList.add('anima');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -14% 0px'});
+  alvos.forEach(function(el){if(!el.classList.contains('in'))io.observe(el);});
+  // No fim da página, garante que nada fique escondido
+  window.addEventListener('scroll',function(){if(window.innerHeight+window.pageYOffset>=document.documentElement.scrollHeight-60)alvos.forEach(function(el){el.classList.add('in');});},{passive:true});
+})();
+// Botão fixo no celular: aparece depois que o primeiro botão sai da tela e some quando a oferta está visível
+var cta=document.getElementById('cta'),fixo=document.getElementById('fixo'),oferta=document.getElementById('oferta'),passou=false,naOferta=false;
+function atualiza(){var ver=passou&&!naOferta;fixo.classList.toggle('ver',ver);zap.classList.toggle('sobe',ver);}
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(e){passou=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;atualiza();}).observe(cta);
+  new IntersectionObserver(function(e){naOferta=e[0].isIntersecting;atualiza();},{threshold:.15}).observe(oferta);
+}
+</script>
+</body>
+</html>

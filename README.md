@@ -1,6 +1,7 @@
-# Aula de defesa de faca · Kobu-do Online
+# Kobu-do Online · página de vendas
 
-Página pública da aula ao vivo (30/11/2026), publicada pelo GitHub Pages. Conteúdo público de propósito: não guarde senhas nem chaves aqui.
+Site público do Kobu-do Online (Sensei Lucas Higa), publicado pelo GitHub Pages em https://kobudo.klystudio.com.br. Conteúdo público de propósito: não guarde senhas nem chaves aqui.
 
-- `aula/index.html`: a página (pixel da Meta em `PIXEL_ID`).
-- `index.html`: leva para `aula/`.
+- `index.html`: página de vendas da assinatura anual (oferta do perpétuo). No fim do arquivo ficam o número do WhatsApp (`WHATSAPP`), o link do plano mensal (`LINK_MENSAL`) e o pixel da Meta (`PIXEL_ID`, vazio = desligado).
+- `img/`: imagens da página de vendas.
+- `aula/index.html`: página antiga da aula ao vivo de 30/11/2026 (continua no ar em `/aula/`).
