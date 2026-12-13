@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://kellybarbosa773-cpu.github.io/aula-defesa-de-faca./img/sensei.jpg">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <!-- Meta Pixel: coloque o número do pixel em PIXEL_ID (deixe vazio para desligar) -->
 <script>
 var PIXEL_ID='';
@@ -171,9 +171,10 @@ details[open] summary::after{content:'–'}
 details p{padding:0 0 18px;font-size:15.5px}
 .faq{display:block}
 
-footer{padding-block:40px 120px;text-align:center;border-top:1px solid var(--linha)}
+footer.faixa{padding-block:40px calc(130px + env(safe-area-inset-bottom,0px));text-align:center;border-top:1px solid var(--linha)}
 footer .aguia{width:210px;margin:0 auto 6px}
 footer .assin{font-size:13px;margin-top:14px}
+.creditos{width:100%;margin-top:30px;padding-top:22px;border-top:1px solid var(--linha);display:flex;flex-direction:column;gap:8px;font-size:9.5px;font-weight:300;letter-spacing:.26em;text-transform:uppercase;color:var(--suave);opacity:.8}
 
 /* Botões que acompanham a rolagem */
 .fixo{position:fixed;left:0;right:0;bottom:0;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(21,15,17,0),var(--fundo) 34%);display:none;z-index:5}
@@ -377,6 +378,7 @@ footer .assin{font-size:13px;margin-top:14px}
     <p class="par">Karate e Kobu-do</p>
     <p class="lema">Duas asas, <i>um voo.</i></p>
     <p class="assin">Sensei Lucas Higa · Comunidade VIP Kobu-do On-line</p>
+    <div class="creditos" id="creditos"><span>© 2026 Kobu-do Online</span><span>Todos os direitos reservados</span><span>Desenvolvido por KLY Studio Criativo</span></div>
   </div>
 </footer>
 
@@ -415,12 +417,14 @@ zap.addEventListener('click',function(){try{if(window.fbq)fbq('track','Contact')
   // No fim da página, garante que nada fique escondido
   window.addEventListener('scroll',function(){if(window.innerHeight+window.pageYOffset>=document.documentElement.scrollHeight-60)alvos.forEach(function(el){el.classList.add('in');});},{passive:true});
 })();
-// Botão fixo no celular: aparece depois que o primeiro botão sai da tela e some quando a oferta está visível
-var cta=document.getElementById('cta'),fixo=document.getElementById('fixo'),oferta=document.getElementById('oferta'),passou=false,naOferta=false;
-function atualiza(){var ver=passou&&!naOferta;fixo.classList.toggle('ver',ver);zap.classList.toggle('sobe',ver);}
+// Botão fixo no celular: aparece depois que o primeiro botão sai da tela e some quando a oferta ou o fim da página estão visíveis
+var cta=document.getElementById('cta'),fixo=document.getElementById('fixo'),oferta=document.getElementById('oferta'),creditos=document.getElementById('creditos'),passou=false,naOferta=false,noFim=false;
+function atualiza(){var ver=passou&&!naOferta&&!noFim;fixo.classList.toggle('ver',ver);zap.classList.toggle('sobe',ver);}
 if('IntersectionObserver' in window){
   new IntersectionObserver(function(e){passou=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;atualiza();}).observe(cta);
   new IntersectionObserver(function(e){naOferta=e[0].isIntersecting;atualiza();},{threshold:.15}).observe(oferta);
+  // No fim da página o botão fixo sai, para não cobrir os créditos
+  new IntersectionObserver(function(e){noFim=e[0].isIntersecting;atualiza();}).observe(creditos);
 }
 </script>
 </body>
