@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Fichas de evolução · modelo · Kobu-do Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link data-fonts rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<style id="app-style">
+/* Layout: uma coluna estreita, pensada para o celular do Sensei. Turma em lista; ficha com a faixa desenhada no topo e as matérias em linhas de três etapas. */
+:root{
+  color-scheme:dark;
+  --bg:#150f11; --panel:#1f1719; --panel-2:#2a1f22; --line:#3b2d30;
+  --fg:#f3ece6; --muted:#b5a59f;
+  --coral:#e8735f; --gold:#c9a46a; --ok:#86b995;
+  --belt-branca:#f1ece4; --belt-amarela:#e9c545; --belt-laranja:#e58a3a;
+  --serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html,body{background:var(--bg)}
+body{color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+#app{max-width:600px;margin:0 auto;padding-block:20px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.top{display:flex;flex-direction:column;gap:6px;padding-block:8px 18px}
+h1{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1.02;margin:0;text-wrap:balance}
+h1 i,h2 i{color:var(--coral)}
+h2{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1.05;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.note{font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:0}
+.note b{color:var(--fg);font-weight:600}
+
+/* turma */
+.list{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.row{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 0;overflow:hidden}
+.row:hover{background:var(--panel-2)}
+.stripe{align-self:stretch;margin-block:-14px;background:var(--belt)}
+.row .who{display:flex;flex-direction:column;gap:6px;min-width:0}
+.row .name{font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.row .meta{font-size:13px;color:var(--muted)}
+.bar{height:6px;border-radius:99px;background:var(--panel-2);overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--coral);border-radius:99px}
+.bar.done>span{background:var(--ok)}
+.row .count{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);text-align:right;white-space:nowrap}
+.row .count b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1;color:var(--fg)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;border:1px solid var(--ok);color:var(--ok);width:max-content}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:15px;text-decoration:none;color:var(--fg)}
+.btn:hover{background:var(--panel-2)}
+.btn.primary{background:var(--coral);border-color:var(--coral);color:#1b0f0c}
+.btn.primary:hover{filter:brightness(1.06);background:var(--coral)}
+.btn.ghost{background:transparent}
+.btn.danger{border-color:#8a3b33;color:#f0a497;background:transparent}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn.wide{width:100%}
+
+/* ficha */
+.back{background:none;border:0;padding:8px 0;color:var(--muted);font-size:14px}
+.back:hover{color:var(--fg)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:16px;margin-top:6px}
+.obi{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.obi .seg{height:14px;flex:1;border-radius:3px;background:var(--belt);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.obi .arrow{color:var(--gold);font-size:16px}
+.obi-labels{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:-8px}
+.obi-labels b{color:var(--fg);font-weight:600}
+.status{display:flex;flex-direction:column;gap:8px}
+.status .big{font-family:var(--serif);font-size:30px;line-height:1.1}
+.status .big b{font-weight:400;color:var(--coral)}
+.status.ok .big b{color:var(--ok)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:0;padding:0;list-style:none}
+.legend b{color:var(--gold);font-weight:600}
+.items{display:flex;flex-direction:column}
+.item{display:flex;flex-direction:column;gap:9px;padding:14px 0;border-top:1px solid var(--line)}
+.item .t{font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:10px}
+.item .t small{font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chips.one{grid-template-columns:minmax(0,1fr)}
+.chip{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border-radius:10px;border:1px solid var(--line);background:transparent;font-size:13px;font-weight:500;color:var(--muted);padding:0 6px}
+.chip .dot{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--muted);flex:none}
+.chip[aria-pressed="true"]{background:rgba(232,115,95,.14);border-color:var(--coral);color:var(--fg)}
+.chip[aria-pressed="true"] .dot{background:var(--coral);border-color:var(--coral);box-shadow:inset 0 0 0 3px var(--panel)}
+.chip[disabled]{cursor:default;opacity:1}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.field input,.field select,.field textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px;color:var(--fg);width:100%;box-sizing:border-box}
+.field textarea{min-height:76px;resize:vertical}
+.obs{font-size:14px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.actions{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.actions.inline{flex-direction:row;flex-wrap:wrap}
+.actions.inline .btn{flex:1 1 140px}
+
+/* barra de salvar */
+#savebar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(21,15,17,.96);border-top:1px solid var(--line);padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#savebar .in{max-width:600px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#savebar .msg{flex:1 1 180px;font-size:14px;min-width:0}
+#savebar .msg small{display:block;color:var(--muted)}
+
+/* janela */
+#modal{position:fixed;inset:0;z-index:30;background:rgba(8,5,6,.72);display:flex;align-items:flex-end;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px))}
+.sheet{background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;width:100%;max-width:560px;max-height:100%;overflow:auto;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
+.sheet h3{font-family:var(--serif);font-weight:400;font-size:28px;margin:0;line-height:1.1}
+.preview{display:block;width:100%;max-width:300px;margin:0 auto;border-radius:12px;border:1px solid var(--line);background:var(--bg);aspect-ratio:1080/1500;object-fit:contain}
+.small{font-size:13px;color:var(--muted);margin:0}
+@media (min-width:640px){#modal{align-items:center;padding-bottom:16px}.sheet{border-bottom:1px solid var(--line);border-radius:20px}h1{font-size:52px}}
+@media (prefers-reduced-motion:no-preference){.bar>span{transition:width .25s ease}.chip{transition:background .15s,border-color .15s}}
+.time{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+.time .hd{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}
+.time .hd span:last-child{font-variant-numeric:tabular-nums;color:var(--gold);white-space:nowrap}
+.track{position:relative;height:8px;border-radius:99px;background:var(--panel-2)}
+.track>span{display:block;height:100%;border-radius:99px;background:var(--gold)}
+.track>i{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--fg);opacity:.75}
+.pill.gold{border-color:var(--gold);color:var(--gold)}
+.hint{font-size:13px;color:var(--muted);margin:0}
+.hint b{color:var(--fg);font-weight:600}
+.segs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px}
+.segs button{min-height:40px;border:0;border-radius:9px;background:transparent;font-size:14px;font-weight:600;color:var(--muted)}
+.segs button[aria-pressed="true"]{background:var(--panel-2);color:var(--fg)}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
+.status .big b{overflow-wrap:anywhere}
+.cadbox{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.cad{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0;font-size:14px}
+.cad dt{color:var(--muted)}
+.cad dd{margin:0;overflow-wrap:anywhere}
+.cad a{color:var(--gold)}
+.pill.warn{border-color:#f0a497;color:#f0a497}
+</style>
+<div id="app"></div>
+<script type="application/json" id="app-state">{"v":4,"exemplo":true,"atualizado":"2026-12-16","curriculo":{"amarela":[{"id":"am-bo1","nome":"Bô Kihon Dai Ichi"},{"id":"am-bk1","nome":"Bunkai · Kihon 1"},{"id":"am-kata1","nome":"Kata I · Ufugu Su Ku No Kun"},{"id":"am-kata2","nome":"Kata II · Maezato No Nunchaku"},{"id":"am-faca2","nome":"Bunkai · Defesa de Faca 2"},{"id":"am-gin1","nome":"Ginástica I"}],"laranja":[{"id":"la-bo2","nome":"Bô Kihon Dai Ni"},{"id":"la-kumibo","nome":"Kumibô"},{"id":"la-kata3","nome":"Kata III · Cho Un No Kun Sho"},{"id":"la-kata4","nome":"Kata IV · Tunqua Ichi Ban"},{"id":"la-faca5","nome":"Bunkai · Defesa de Faca 5"},{"id":"la-gin2","nome":"Ginástica II"}]},"alunos":[{"id":"ex1","nome":"Camila (exemplo)","faixa":"branca","inicio":"2026-07-06","autorizado":"","obs":"","atualizado":"2026-12-16","marcas":{"am-bo1":[1,1,1],"am-bk1":[1,1,1],"am-kata1":[1,1,1],"am-kata2":[1,1,1],"am-faca2":[1,1,1],"am-gin1":[1,1,1]},"nomeCompleto":"Camila Exemplo da Silva","whatsapp":"(11) 90000-0001","cidade":"São Paulo, SP","matricula":"2026-07-06","plano":"Kobu-do I · 20 Primeiros","vence":"2027-07-06"},{"id":"ex2","nome":"Rafael (exemplo)","faixa":"branca","inicio":"2026-09-28","autorizado":"","obs":"Ajustar a base no Kata I antes de mandar o vídeo.","atualizado":"2026-12-16","marcas":{"am-bo1":[1,1,1],"am-bk1":[1,1,0],"am-kata1":[1,0,0],"am-kata2":[1,0,0],"am-gin1":[1,1,1]},"nomeCompleto":"Rafael Exemplo Souza","whatsapp":"(41) 90000-0002","cidade":"Curitiba, PR","matricula":"2026-09-28","plano":"Black Infinita","vence":""},{"id":"ex3","nome":"Jonas (exemplo)","faixa":"amarela","inicio":"2026-11-03","autorizado":"","obs":"","atualizado":"2026-12-16","marcas":{"la-bo2":[1,1,0],"la-kata3":[1,0,0],"la-kumibo":[1,0,0]},"nomeCompleto":"Jonas Exemplo Pereira","whatsapp":"(13) 90000-0003","cidade":"Santos, SP","matricula":"2026-01-05","plano":"Kobu-do I · Pix mensal","vence":"2027-01-05"},{"id":"ex4","nome":"Bruno (exemplo)","faixa":"branca","inicio":"2026-12-01","autorizado":"","obs":"","atualizado":"2026-12-16","marcas":{"am-bo1":[1,0,0]},"nomeCompleto":"Bruno Exemplo Lima","whatsapp":"(71) 90000-0004","cidade":"Salvador, BA","matricula":"2026-12-01","plano":"Kobu-do I · Pix mensal","vence":"2027-12-01"}]}</script>
+<script id="app-script">
+(function(){
+'use strict';
+var STAGES=[{curto:'Assistiu',longo:'Assistiu a aula'},{curto:'Vídeo',longo:'Vídeo aprovado'},{curto:'Em aula',longo:'Confirmado em aula'}];
+var BELTS={branca:{nome:'Faixa branca',alvo:'amarela',cor:'#f1ece4'},amarela:{nome:'Faixa amarela',alvo:'laranja',cor:'#e9c545',tempo:[4,6]},laranja:{nome:'Faixa laranja',alvo:null,cor:'#e58a3a',tempo:[4,6]}};
+var FALLBACK_RESET=':root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}';
+
+function clone(o){return JSON.parse(JSON.stringify(o));}
+var saved=JSON.parse(document.getElementById('app-state').textContent);
+var state=clone(saved);
+var dirty=false, changed={}, mode='lendo', artifactNs=null, downloadsNs=null, saving=false, saveError='', ultimo=null;
+var app=document.getElementById('app');
+var view=document.createElement('main'); app.appendChild(view);
+var savebar=document.createElement('div'); savebar.id='savebar'; savebar.hidden=true; document.body.appendChild(savebar);
+var modal=document.createElement('div'); modal.id='modal'; modal.hidden=true; document.body.appendChild(modal);
+
+function h(tag,attrs,kids){
+  var e=document.createElement(tag),k;
+  if(attrs){for(k in attrs){ if(attrs[k]==null||attrs[k]===false) continue;
+    if(k==='class') e.className=attrs[k];
+    else if(k==='text') e.textContent=attrs[k];
+    else if(k.slice(0,2)==='on') e.addEventListener(k.slice(2),attrs[k]);
+    else if(k==='style') e.setAttribute('style',attrs[k]);
+    else e.setAttribute(k,attrs[k]===true?'':attrs[k]); }}
+  (kids||[]).forEach(function(c){ if(c==null) return; e.appendChild(typeof c==='string'?document.createTextNode(c):c); });
+  return e;
+}
+function hoje(){var d=new Date();function p(n){return (n<10?'0':'')+n;}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function dataBR(iso){ if(!iso) return ''; var p=iso.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
+function aluno(id){ for(var i=0;i<state.alunos.length;i++) if(state.alunos[i].id===id) return state.alunos[i]; return null; }
+function nMarcas(m){ m=m||[0,0,0]; return (m[0]?1:0)+(m[1]?1:0)+(m[2]?1:0); }
+function plano(st){
+  var b=BELTS[st.faixa]||BELTS.branca; if(!b.alvo) return null;
+  var itens=state.curriculo[b.alvo]||[], feito=0;
+  itens.forEach(function(i){ feito+=nMarcas(st.marcas[i.id]); });
+  var total=itens.length*3;
+  return {alvo:b.alvo,nomeAlvo:BELTS[b.alvo].nome.toLowerCase(),itens:itens,total:total,feito:feito,falta:total-feito,pct:total?Math.round(feito/total*100):0};
+}
+/* tempo de treino na faixa atual: faixa de meses definida pelo Sensei para o próximo exame */
+function treino(st){
+  var b=BELTS[st.faixa]||BELTS.branca, t=(b.alvo&&BELTS[b.alvo].tempo)||[4,6];
+  var ini=st.inicio||st.atualizado||state.atualizado, p=ini.split('-');
+  var dias=Math.max(0,Math.floor((new Date().setHours(12,0,0,0)-new Date(+p[0],+p[1]-1,+p[2],12).getTime())/86400000));
+  var meses=dias/30.4375, m=Math.floor(meses);
+  var rot=dias<30?(dias===1?'1 dia':dias+' dias'):(m===1?'1 mês':m+' meses');
+  return {min:t[0],max:t[1],dias:dias,meses:meses,rotulo:rot,pct:Math.min(100,meses/t[1]*100),marca:t[0]/t[1]*100,inicio:ini,faixaTxt:t[0]+' a '+t[1]+' meses'};
+}
+function situacao(st){
+  var p=plano(st); if(!p) return {k:'fim',txt:'Kobu-do I concluído'};
+  if(st.autorizado) return {k:'aut',txt:'Exame autorizado',longo:'Exame de '+p.nomeAlvo+' autorizado pelo Sensei'};
+  if(p.falta>0) return {k:'etapas',txt:'',longo:(p.falta===1?'Falta 1 etapa':'Faltam '+p.falta+' etapas')+' da matéria de '+p.nomeAlvo};
+  if(treino(st).meses<treino(st).min) return {k:'tempo',txt:'Etapas concluídas',longo:'Etapas concluídas, em tempo mínimo de treino'};
+  return {k:'aguarda',txt:'Aguardando autorização',longo:'Etapas concluídas, aguardando autorização do Sensei'};
+}
+function diasAte(iso){ if(!iso) return null; var p=iso.split('-'); return Math.round((new Date(+p[0],+p[1]-1,+p[2],12).getTime()-new Date().setHours(12,0,0,0))/86400000); }
+function vencimento(st){ var d=diasAte(st.vence); if(d==null) return null;
+  if(d<0) return {txt:'Plano vencido',longo:'vencido há '+(-d)+(d===-1?' dia':' dias')};
+  if(d===0) return {txt:'Vence hoje',longo:'vence hoje'};
+  if(d<=30) return {txt:'Vence em '+d+(d===1?' dia':' dias'),longo:'vence em '+d+(d===1?' dia':' dias')};
+  return {txt:'',longo:''}; }
+function linkZap(n){ var d=String(n||'').replace(/\D/g,''); if(d.length===10||d.length===11) d='55'+d; return d.length>=12&&d.length<=13?'https://wa.me/'+d:''; }
+function okData(v){ return /^\d{4}-\d{2}-\d{2}$/.test(v||'')?v:''; }
+function proximoVideo(st){ var p=plano(st); if(!p) return null; for(var i=0;i<p.itens.length;i++){ var m=st.marcas[p.itens[i].id]||[0,0,0]; if(!m[1]) return p.itens[i]; } return null; }
+function editavel(){return mode==='sensei'||mode==='demo';}
+function marcar(st){ dirty=true; changed[st.id]=true; saveError=''; drawSavebar(); }
+function ordenados(){ return state.alunos.slice().sort(function(a,b){
+  var pa=plano(a),pb=plano(b), fa=pa?pa.feito/pa.total:2, fb=pb?pb.feito/pb.total:2;
+  return fb-fa||a.nome.localeCompare(b.nome,'pt-BR'); }); }
+
+/* ---------- rotas ---------- */
+function rota(){ var m=/^#aluno-([a-z0-9]+)$/.exec(location.hash||''); return m&&aluno(m[1])?m[1]:null; }
+function ir(hash){ if(location.hash===hash) render(); else location.hash=hash; }
+window.addEventListener('hashchange',function(){ render(); window.scrollTo(0,0); });
+
+/* ---------- turma ---------- */
+function telaTurma(){
+  var lista=ordenados();
+  var kids=[
+    h('header',{class:'top'},[
+      h('div',{class:'eyebrow',text:'Comunidade VIP • Kobu-do On-line'}),
+      h('h1',null,['Fichas de ',h('i',{text:'evolução'})]),
+      h('p',{class:'sub',text:state.alunos.length+(state.alunos.length===1?' aluno':' alunos')+' · atualizado em '+dataBR(state.atualizado)})
+    ])
+  ];
+  if(state.exemplo) kids.push(h('p',{class:'note'},[h('b',{text:'Modelo para aprovação. '}),'Os alunos são exemplos e nada do que for marcado aqui fica salvo.']));
+  var ul=h('div',{class:'list'});
+  lista.forEach(function(st){
+    var p=plano(st), b=BELTS[st.faixa]||BELTS.branca, s=situacao(st);
+    var who=[h('span',{class:'name',text:st.nome})];
+    if(!p) who.push(h('span',{class:'meta',text:b.nome+' · Kobu-do I concluído'}));
+    else{
+      who.push(h('span',{class:'meta',text:b.nome+' · rumo à '+p.nomeAlvo+' · '+treino(st).rotulo+' de treino'}));
+      who.push(h('div',{class:'bar'+(p.falta===0?' done':'')},[h('span',{style:'width:'+p.pct+'%'})]));
+      if(s.txt) who.push(h('span',{class:'pill'+(s.k==='aut'?'':' gold'),text:s.txt}));
+      var vv=vencimento(st); if(vv&&vv.txt) who.push(h('span',{class:'pill warn',text:vv.txt}));
+    }
+    ul.appendChild(h('button',{class:'row',type:'button',style:'--belt:'+b.cor,onclick:function(){ir('#aluno-'+st.id);}},[
+      h('span',{class:'stripe'}), h('span',{class:'who'},who),
+      h('span',{class:'count'},p?[h('b',{text:p.feito+'/'+p.total}),'etapas']:[h('b',{text:'✓'})])
+    ]));
+  });
+  kids.push(ul);
+  if(!state.alunos.length) kids.push(h('p',{class:'note',text:'Nenhum aluno ainda. Toque em "Adicionar aluno" para começar.'}));
+  var acts=h('div',{class:'actions'});
+  if(state.alunos.length) acts.appendChild(h('button',{class:'btn primary wide',type:'button',onclick:compartilharTurma},['Compartilhar quadro da turma']));
+  if(editavel()) acts.appendChild(h('button',{class:'btn wide',type:'button',onclick:function(){janelaAluno(null);}},['+ Adicionar aluno']));
+  kids.push(acts);
+  if(mode==='leitura') kids.push(h('p',{class:'small',text:'Você está vendo as fichas em modo de leitura. Só o Sensei marca as etapas.'}));
+  return kids;
+}
+
+/* ---------- ficha ---------- */
+function telaFicha(st){
+  var p=plano(st), b=BELTS[st.faixa]||BELTS.branca, ed=editavel(), s=situacao(st);
+  var card=h('section',{class:'card'});
+  card.appendChild(h('div',null,[h('div',{class:'eyebrow',text:'Ficha de evolução'}),h('h2',{text:st.nome})]));
+  if(p){
+    var t=treino(st);
+    card.appendChild(h('div',{class:'obi'},[h('span',{class:'seg',style:'--belt:'+b.cor}),h('span',{class:'arrow',text:'→'}),h('span',{class:'seg',style:'--belt:'+BELTS[p.alvo].cor+';opacity:'+(0.35+0.65*p.pct/100)})]));
+    card.appendChild(h('div',{class:'obi-labels'},[h('span',null,[h('b',{text:b.nome})]),h('span',null,['rumo à ',h('b',{text:p.nomeAlvo})])]));
+    var stt=h('div',{class:'status'+(s.k==='aut'?' ok':'')});
+    stt.appendChild(h('div',{class:'big'},s.k==='etapas'?[(p.falta===1?'Falta ':'Faltam '),h('b',{text:String(p.falta)}),(p.falta===1?' etapa':' etapas')+' da matéria de '+p.nomeAlvo]:[h('b',{text:s.longo})]));
+    stt.appendChild(h('div',{class:'bar'+(p.falta===0?' done':'')},[h('span',{style:'width:'+p.pct+'%'})]));
+    stt.appendChild(h('p',{class:'sub',text:p.feito+' de '+p.total+' etapas concluídas'+(st.autorizado?' · autorizado em '+dataBR(st.autorizado):'')}));
+    card.appendChild(stt);
+    card.appendChild(h('div',{class:'time'},[
+      h('div',{class:'hd'},[h('span',{text:'Tempo de treino nesta faixa'}),h('span',{text:t.rotulo})]),
+      h('div',{class:'track'},[h('span',{style:'width:'+t.pct+'%'}),h('i',{style:'left:'+t.marca+'%'})]),
+      h('p',{class:'hint',text:'O exame pede de '+t.faixaTxt+' de treino, além das etapas e da autorização do Sensei. Início em '+dataBR(t.inicio)+'.'})
+    ]));
+    card.appendChild(h('ul',{class:'legend'},STAGES.map(function(sg,i){return h('li',null,[h('b',{text:(i+1)+'. '}),sg.longo]);})));
+    var pv=proximoVideo(st);
+    if(pv) card.appendChild(h('p',{class:'hint'},['Um vídeo de cada vez. Próximo a enviar: ',h('b',{text:pv.nome})]));
+    var items=h('div',{class:'items'});
+    p.itens.forEach(function(it){
+      var m=st.marcas[it.id]||[0,0,0], n=nMarcas(m);
+      var chips=h('div',{class:'chips'});
+      STAGES.forEach(function(sg,i){
+        chips.appendChild(h('button',{class:'chip',type:'button','aria-pressed':m[i]?'true':'false','aria-label':sg.longo+': '+it.nome,disabled:!ed,onclick:function(){
+          var mm=(st.marcas[it.id]||[0,0,0]).slice(); mm[i]=mm[i]?0:1; st.marcas[it.id]=mm;
+          if(mm[i]) ultimo={aluno:st.id,item:it.id,etapa:i};
+          marcar(st); render();
+        }},[h('span',{class:'dot'}),sg.curto]));
+      });
+      items.appendChild(h('div',{class:'item'},[h('div',{class:'t'},[h('span',{text:it.nome}),h('small',{text:n+'/3'})]),chips]));
+    });
+    card.appendChild(items);
+    if(ed){
+      card.appendChild(h('button',{class:'btn wide'+(st.autorizado?' ghost':''),type:'button',onclick:function(){ st.autorizado=st.autorizado?'':hoje(); marcar(st); render(); }},[st.autorizado?'Desfazer autorização do exame':'Autorizar exame de '+p.nomeAlvo]));
+      if(!st.autorizado&&(p.falta>0||t.meses<t.min)) card.appendChild(h('p',{class:'hint',text:(p.falta>0?'Ainda faltam etapas. ':'')+(t.meses<t.min?'O tempo de treino ainda está abaixo de '+t.min+' meses. ':'')+'A decisão de autorizar é sempre do Sensei.'}));
+    }
+  } else {
+    card.appendChild(h('div',{class:'obi'},[h('span',{class:'seg',style:'--belt:'+b.cor})]));
+    card.appendChild(h('div',{class:'status ok'},[h('div',{class:'big'},[h('b',{text:'Kobu-do I concluído'})]),h('p',{class:'sub',text:b.nome+'. As matérias do Kobu-do II entram aqui quando forem liberadas.'})]));
+  }
+  var v=vencimento(st), z=linkZap(st.whatsapp), cad=h('dl',{class:'cad'});
+  [['Nome completo',st.nomeCompleto],['WhatsApp',st.whatsapp],['Cidade',st.cidade],['Matrícula',dataBR(st.matricula)],['Plano',st.plano],['Vencimento',st.vence?dataBR(st.vence)+(v&&v.longo?' · '+v.longo:''):(st.plano?'sem data de vencimento':'')]].forEach(function(r,i){
+    var dd=h('dd',{text:r[1]||'—'});
+    if(i===1&&z){ dd.appendChild(document.createTextNode(' · ')); dd.appendChild(h('a',{href:z,target:'_blank',rel:'noopener',text:'abrir conversa'})); }
+    cad.appendChild(h('dt',{text:r[0]})); cad.appendChild(dd); });
+  card.appendChild(h('div',{class:'cadbox'},[h('div',{class:'eyebrow',text:'Cadastro (interno)'}),cad]));
+  if(ed){
+    var ta=h('textarea',{id:'obs-'+st.id,placeholder:'Ex.: ajustar a base no kata antes do vídeo'}); ta.value=st.obs||'';
+    ta.addEventListener('input',function(){st.obs=ta.value; marcar(st);});
+    card.appendChild(h('label',{class:'field',for:'obs-'+st.id},['Observação do Sensei (não aparece nas imagens compartilhadas)',ta]));
+  } else if(st.obs){
+    card.appendChild(h('div',{class:'field'},['Observação do Sensei',h('p',{class:'obs',text:st.obs})]));
+  }
+  var acts=h('div',{class:'actions'},[h('button',{class:'btn primary wide',type:'button',onclick:function(){compartilharAluno(st);}},['Compartilhar evolução'])]);
+  if(ed) acts.appendChild(h('button',{class:'btn ghost wide',type:'button',onclick:function(){janelaAluno(st);}},['Editar cadastro']));
+  return [h('button',{class:'back',type:'button',onclick:function(){ir('#turma');}},['← Turma']),card,acts,
+    h('p',{class:'small',style:'margin-top:14px',text:'Última atualização desta ficha: '+dataBR(st.atualizado||state.atualizado)})];
+}
+
+function render(){
+  var id=rota(), kids=id?telaFicha(aluno(id)):telaTurma();
+  view.replaceChildren.apply(view,kids);
+}
+
+/* ---------- salvar ---------- */
+function drawSavebar(){
+  if(!dirty&&!saveError){ savebar.hidden=true; return; }
+  savebar.hidden=false;
+  var msg, btns=[];
+  if(mode==='demo'){ msg=h('div',{class:'msg'},['Modo demonstração',h('small',{text:'Aqui as marcações servem para testar e não ficam salvas.'})]); }
+  else if(saveError){ msg=h('div',{class:'msg'},['Não foi possível salvar',h('small',{text:saveError})]); }
+  else { msg=h('div',{class:'msg'},[saving?'Salvando…':'Alterações ainda não salvas',h('small',{text:'Salve para a ficha ficar registrada.'})]); }
+  btns.push(h('button',{class:'btn ghost',type:'button',disabled:saving,onclick:descartar},['Descartar']));
+  if(mode==='sensei') btns.push(h('button',{class:'btn primary',type:'button',disabled:saving,onclick:salvar},[saving?'Salvando…':'Salvar']));
+  savebar.replaceChildren(h('div',{class:'in'},[msg].concat(btns)));
+}
+function descartar(){ state=clone(saved); dirty=false; changed={}; saveError=''; ultimo=null; drawSavebar(); if(location.hash&&!rota()) ir('#turma'); else render(); }
+function documento(st){
+  var first=document.head&&document.head.querySelector('style'), reset=first?first.textContent:'';
+  if(reset.indexOf('safe-area-inset')<0||reset.indexOf('[hidden]')<0) reset=FALLBACK_RESET;
+  var bits=['title','meta[name="claude:viewport-fit-sides"]','meta[name="claude:search"]','link[data-fonts]'].map(function(s){var e=document.querySelector(s);return e?e.outerHTML:'';}).join('');
+  var json=JSON.stringify(st).replace(/</g,'\\u003c');
+  return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+reset+'</style></head><body>'
+    +bits+'<style id="app-style">'+document.getElementById('app-style').textContent+'</style><div id="app"></div>'
+    +'<script type="application/json" id="app-state">'+json+'<\/script>'
+    +'<script id="app-script">'+document.getElementById('app-script').textContent+'<\/script></body></html>';
+}
+function salvar(){
+  if(saving||!artifactNs) return;
+  saving=true; saveError=''; drawSavebar();
+  var d=hoje(); state.atualizado=d;
+  state.alunos.forEach(function(s){ if(changed[s.id]) s.atualizado=d; });
+  try{ sessionStorage.setItem('fichas-hash',location.hash||''); }catch(e){}
+  artifactNs.publish(documento(state)).then(function(){
+    saved=clone(state); dirty=false; changed={}; saving=false; drawSavebar();
+  },function(err){
+    saving=false; var c=err&&err.code;
+    if(c==='conflict'){ saveError='Outra pessoa salvou antes. A página vai recarregar com a versão nova.'; }
+    else if(c==='not_writer'||c==='not_granted'||c==='not_declared'||c==='consent_required'||c==='capability_disabled'||c==='capability_removed'){ mode='leitura'; saveError='Esta conta só pode ver as fichas. Peça à Kelly o acesso de edição.'; render(); }
+    else if(c==='rate_limited'){ saveError='Muitos salvamentos seguidos. Espere um minuto e toque em Salvar de novo.'; }
+    else { saveError='Falha de conexão. Toque em Salvar para tentar de novo.'; }
+    drawSavebar();
+  });
+}
+
+/* ---------- janelas ---------- */
+function fechar(){ modal.hidden=true; modal.replaceChildren(); }
+modal.addEventListener('click',function(e){ if(e.target===modal) fechar(); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!modal.hidden) fechar(); });
+function abrir(sheet){ modal.replaceChildren(sheet); modal.hidden=false; var f=sheet.querySelector('input,button'); if(f) f.focus(); }
+
+function janelaAluno(st){
+  var novo=!st, nome=h('input',{id:'f-nome',type:'text',maxlength:'60',autocomplete:'off'}); nome.value=st?st.nome:'';
+  var faixa=h('select',{id:'f-faixa'},Object.keys(BELTS).map(function(k){return h('option',{value:k,text:BELTS[k].nome});})); faixa.value=st?st.faixa:'branca';
+  var inicio=h('input',{id:'f-inicio',type:'date',max:hoje()}); inicio.value=st?(st.inicio||hoje()):hoje();
+  faixa.addEventListener('change',function(){ if(!novo&&faixa.value!==st.faixa) inicio.value=hoje(); });
+  var fNome=h('input',{id:'f-completo',type:'text',maxlength:'90',autocomplete:'off'}); fNome.value=st?(st.nomeCompleto||''):'';
+  var fZap=h('input',{id:'f-zap',type:'tel',maxlength:'24',autocomplete:'off',placeholder:'(DDD) número'}); fZap.value=st?(st.whatsapp||''):'';
+  var fCid=h('input',{id:'f-cidade',type:'text',maxlength:'60',autocomplete:'off',placeholder:'Cidade e estado'}); fCid.value=st?(st.cidade||''):'';
+  var fMat=h('input',{id:'f-matricula',type:'date',max:hoje()}); fMat.value=st?(st.matricula||''):hoje();
+  var fPlano=h('input',{id:'f-plano',type:'text',maxlength:'60',autocomplete:'off',list:'f-planos'}); fPlano.value=st?(st.plano||''):'';
+  var planos=h('datalist',{id:'f-planos'},['Kobu-do I · 20 Primeiros','Kobu-do I · Pix mensal','Black Infinita','Black Infinita · Pix mensal'].map(function(t){return h('option',{value:t});}));
+  var fVen=h('input',{id:'f-vence',type:'date'}); fVen.value=st?(st.vence||''):'';
+  var erro=h('p',{class:'small',style:'color:#f0a497',hidden:true});
+  var form=h('form',{class:'sheet',onsubmit:function(e){
+    e.preventDefault(); var n=nome.value.trim(), ini=/^\d{4}-\d{2}-\d{2}$/.test(inicio.value)?inicio.value:hoje();
+    if(!n){ erro.textContent='Escreva o nome do aluno.'; erro.hidden=false; nome.focus(); return; }
+    if(novo){ st={id:'n'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36),nome:n,faixa:faixa.value,inicio:ini,autorizado:'',obs:'',marcas:{},atualizado:hoje()}; state.alunos.push(st); }
+    else { if(st.faixa!==faixa.value) st.autorizado=''; st.nome=n; st.faixa=faixa.value; st.inicio=ini; }
+    st.nomeCompleto=fNome.value.trim(); st.whatsapp=fZap.value.trim(); st.cidade=fCid.value.trim(); st.matricula=okData(fMat.value); st.plano=fPlano.value.trim(); st.vence=okData(fVen.value);
+    marcar(st); fechar(); if(novo) ir('#aluno-'+st.id); else render();
+  }},[
+    h('h3',{text:novo?'Adicionar aluno':'Editar aluno'}),
+    h('label',{class:'field',for:'f-nome'},['Nome na ficha (aparece nas imagens)',nome]),
+    h('label',{class:'field',for:'f-faixa'},['Faixa atual no Kobu-do',faixa]),
+    h('label',{class:'field',for:'f-inicio'},['Início do treino nesta faixa',inicio]),
+    h('div',{class:'eyebrow',text:'Cadastro (interno)'}),
+    h('label',{class:'field',for:'f-completo'},['Nome completo',fNome]),
+    h('label',{class:'field',for:'f-zap'},['WhatsApp',fZap]),
+    h('label',{class:'field',for:'f-cidade'},['Cidade',fCid]),
+    h('label',{class:'field',for:'f-matricula'},['Data da matrícula',fMat]),
+    h('label',{class:'field',for:'f-plano'},['Plano',fPlano]), planos,
+    h('label',{class:'field',for:'f-vence'},['Vencimento do plano (deixe em branco se não tiver)',fVen]),
+    erro,
+    h('div',{class:'actions inline'},[h('button',{class:'btn ghost',type:'button',onclick:fechar},['Cancelar']),h('button',{class:'btn primary',type:'submit'},[novo?'Adicionar':'Guardar'])])
+  ]);
+  if(!novo){
+    var conf=h('div',{class:'actions inline',hidden:true},[
+      h('p',{class:'small',style:'flex:1 1 100%',text:'Remover a ficha de '+st.nome+'? As marcações dela se perdem quando você salvar.'}),
+      h('button',{class:'btn ghost',type:'button',onclick:function(){conf.hidden=true; rem.hidden=false;}},['Não remover']),
+      h('button',{class:'btn danger',type:'button',onclick:function(){
+        state.alunos=state.alunos.filter(function(s){return s.id!==st.id;}); dirty=true; saveError=''; drawSavebar(); fechar(); ir('#turma');
+      }},['Remover ficha'])]);
+    var rem=h('button',{class:'btn danger wide',type:'button',onclick:function(){rem.hidden=true; conf.hidden=false;}},['Remover aluno']);
+    form.appendChild(rem); form.appendChild(conf);
+  }
+  abrir(form);
+}
+
+/* ---------- textos para o WhatsApp ---------- */
+var ASSINA=['','Sensei Lucas Higa','Kobu-do e Karate, duas asas, um voo. 🦅'];
+function mensagemCompleta(st){
+  var p=plano(st), b=BELTS[st.faixa]||BELTS.branca, L=['🥋 *Evolução no Kobu-do Online*','*'+st.nome+'*'];
+  if(!p){ L.push(b.nome+' · Kobu-do I concluído ✅'); }
+  else{
+    L.push(b.nome+' · rumo à '+p.nomeAlvo,'');
+    var ok=[],and=[],ini=[];
+    p.itens.forEach(function(it){var m=st.marcas[it.id]||[0,0,0], n=nMarcas(m);
+      if(n===3) ok.push(it.nome); else if(n===0) ini.push(it.nome);
+      else and.push(it.nome+' (falta: '+STAGES.filter(function(s,i){return !m[i];}).map(function(s){return s.longo.toLowerCase();}).join(' e ')+')');});
+    if(ok.length) L.push('✅ Concluído: '+ok.join(', '));
+    if(and.length) L.push('🔸 Em andamento: '+and.join('; '));
+    if(ini.length) L.push('⬜ A iniciar: '+ini.join(', '));
+    var t=treino(st), s=situacao(st);
+    L.push('','Etapas: '+p.feito+' de '+p.total+'.','Tempo de treino nesta faixa: '+t.rotulo+' (o exame pede de '+t.faixaTxt+').');
+    if(s.k!=='etapas') L.push('*'+s.longo+'.*'+(s.k==='aut'?' 👏':''));
+  }
+  return L.concat(ASSINA).join('\n');
+}
+function fraseMomento(etapa,nome){
+  return etapa===0?'concluiu a aula de *'+nome+'*.':etapa===1?'apresentou *'+nome+'* e teve o vídeo aprovado pelo Sensei. 👏':'teve *'+nome+'* confirmado em aula pelo Sensei. 👏';
+}
+function mensagemMomento(st,it,etapa){
+  var p=plano(st);
+  return ['🥋 *Evolução no Kobu-do Online*','','*'+st.nome+'* '+fraseMomento(etapa,it.nome),'','Rumo à '+p.nomeAlvo+': '+p.feito+' de '+p.total+' etapas.'].concat(ASSINA).join('\n');
+}
+function mensagemTurma(){
+  var L=['🥋 *Evolução da turma · Kobu-do Online*',''];
+  ordenados().forEach(function(st){ var p=plano(st), b=BELTS[st.faixa]||BELTS.branca, s=situacao(st);
+    if(!p) L.push('✅ *'+st.nome+'* · '+b.nome+' · Kobu-do I concluído');
+    else L.push((p.falta===0?'✅':'🔸')+' *'+st.nome+'* · rumo à '+p.nomeAlvo+': '+p.feito+' de '+p.total+' etapas'+(s.txt?' · '+s.txt.toLowerCase():'')); });
+  return L.concat(ASSINA).join('\n');
+}
+
+/* ---------- imagens ---------- */
+var SER='"Instrument Serif",Georgia,serif', SAN='Inter,system-ui,sans-serif';
+function tela(W,H){ var c=document.createElement('canvas'); c.width=W; c.height=H; var x=c.getContext('2d');
+  x.fillStyle='#150f11'; x.fillRect(0,0,W,H);
+  var g=x.createRadialGradient(W/2,-80,40,W/2,-80,760); g.addColorStop(0,'rgba(232,115,95,.20)'); g.addColorStop(1,'rgba(232,115,95,0)'); x.fillStyle=g; x.fillRect(0,0,W,700);
+  x.textBaseline='alphabetic'; x.textAlign='left'; return {c:c,x:x}; }
+function sp(x,v){ try{ x.letterSpacing=v; }catch(e){} }
+function rr(x,px,py,w,hh,r){ x.beginPath(); x.moveTo(px+r,py); x.arcTo(px+w,py,px+w,py+hh,r); x.arcTo(px+w,py+hh,px,py+hh,r); x.arcTo(px,py+hh,px,py,r); x.arcTo(px,py,px+w,py,r); x.closePath(); }
+function cabecalho(x,M){ x.fillStyle='#c9a46a'; x.font='600 25px '+SAN; sp(x,'7px'); x.fillText('COMUNIDADE VIP  •  KOBU-DO ON-LINE',M,112); sp(x,'0px'); }
+function rodape(x,W,H,M,data){
+  x.textAlign='left'; x.font='400 25px '+SAN; x.fillStyle='#b5a59f'; x.fillText(data,M,H-128);
+  x.textAlign='right'; x.fillStyle='#f3ece6'; x.font='500 25px '+SAN; x.fillText('Sensei Lucas Higa',W-M,H-128);
+  x.textAlign='center'; x.font='italic 38px '+SER; x.fillStyle='#c9a46a'; x.fillText('Kobu-do e Karate, duas asas, um voo.',W/2,H-62); x.textAlign='left'; }
+function bola(x,cx,cy,on,r){ r=r||19; x.beginPath(); x.arc(cx,cy,r,0,Math.PI*2);
+  if(on){ x.fillStyle='#e8735f'; x.fill(); x.strokeStyle='#150f11'; x.lineWidth=r*0.21; x.lineCap='round'; x.lineJoin='round'; x.beginPath(); x.moveTo(cx-r*0.42,cy+r*0.05); x.lineTo(cx-r*0.1,cy+r*0.37); x.lineTo(cx+r*0.47,cy-r*0.32); x.stroke(); }
+  else { x.strokeStyle='#5a4a4d'; x.lineWidth=2.5; x.stroke(); } }
+function topoAluno(x,W,M,st,p,b,rotulo){
+  cabecalho(x,M);
+  x.font='italic 50px '+SER; x.fillStyle='#e8735f'; x.fillText(rotulo,M,190);
+  var fs=104; x.font=fs+'px '+SER; while(x.measureText(st.nome).width>W-2*M&&fs>52){fs-=4; x.font=fs+'px '+SER;}
+  x.fillStyle='#f3ece6'; x.fillText(st.nome,M,300);
+  x.font='400 31px '+SAN; x.fillStyle='#b5a59f'; x.fillText(p?b.nome+'  ·  rumo à '+p.nomeAlvo:b.nome+'  ·  Kobu-do I concluído',M,356);
+  var bw=(W-2*M-70)/2;
+  x.fillStyle=b.cor; rr(x,M,396,p?bw:W-2*M,26,5); x.fill();
+  if(p){ x.fillStyle='#c9a46a'; x.font='400 34px '+SAN; x.textAlign='center'; x.fillText('→',W/2,421); x.textAlign='left';
+    x.globalAlpha=0.35+0.65*p.pct/100; x.fillStyle=BELTS[p.alvo].cor; rr(x,M+bw+70,396,bw,26,5); x.fill(); x.globalAlpha=1; }
+}
+function desenharCartao(st){
+  var p=plano(st), b=BELTS[st.faixa]||BELTS.branca, W=1080, M=84, H=p?812+p.itens.length*88+210:1100, o=tela(W,H), x=o.x;
+  topoAluno(x,W,M,st,p,b,'Ficha de evolução');
+  if(p){
+    var s=situacao(st), t=treino(st);
+    x.font='60px '+SER; x.fillStyle='#f3ece6'; x.fillText(p.feito+' de '+p.total+' etapas',M,512);
+    x.fillStyle='#2a1f22'; rr(x,M,538,W-2*M,16,8); x.fill();
+    if(p.feito>0){ x.fillStyle=p.falta===0?'#86b995':'#e8735f'; rr(x,M,538,Math.max(16,(W-2*M)*p.feito/p.total),16,8); x.fill(); }
+    x.font='400 29px '+SAN; x.fillStyle=s.k==='etapas'?'#b5a59f':'#f3ece6'; x.fillText(s.longo+'.',M,600);
+    x.font='400 27px '+SAN; x.fillStyle='#b5a59f'; x.fillText('Tempo de treino nesta faixa',M,668);
+    x.textAlign='right'; x.fillStyle='#c9a46a'; x.font='500 27px '+SAN; x.fillText(t.rotulo+'  ·  exame pede '+t.faixaTxt,W-M,668); x.textAlign='left';
+    x.fillStyle='#2a1f22'; rr(x,M,688,W-2*M,10,5); x.fill();
+    if(t.pct>0){ x.fillStyle='#c9a46a'; rr(x,M,688,Math.max(10,(W-2*M)*t.pct/100),10,5); x.fill(); }
+    x.fillStyle='rgba(243,236,230,.75)'; x.fillRect(M+(W-2*M)*t.marca/100-1,682,3,22);
+    var cols=[W-M-290,W-M-160,W-M-30];
+    x.font='600 19px '+SAN; x.fillStyle='#c9a46a'; x.textAlign='center'; sp(x,'3px');
+    ['ASSISTIU','VÍDEO','EM AULA'].forEach(function(tt,i){x.fillText(tt,cols[i],776);}); sp(x,'0px'); x.textAlign='left';
+    var y=800;
+    p.itens.forEach(function(it){
+      x.strokeStyle='#3b2d30'; x.lineWidth=1; x.beginPath(); x.moveTo(M,y); x.lineTo(W-M,y); x.stroke();
+      var m=st.marcas[it.id]||[0,0,0], f=31; x.font='500 '+f+'px '+SAN; while(x.measureText(it.nome).width>cols[0]-M-60&&f>22){f-=1; x.font='500 '+f+'px '+SAN;}
+      x.fillStyle='#f3ece6'; x.fillText(it.nome,M,y+55);
+      for(var i=0;i<3;i++) bola(x,cols[i],y+45,!!m[i]);
+      y+=88;
+    });
+    x.strokeStyle='#3b2d30'; x.lineWidth=1; x.beginPath(); x.moveTo(M,y); x.lineTo(W-M,y); x.stroke();
+  } else { x.font='64px '+SER; x.fillStyle='#86b995'; x.fillText('Kobu-do I concluído',M,540); }
+  rodape(x,W,H,M,'Atualizado em '+dataBR(st.atualizado||state.atualizado));
+  return o.c;
+}
+function desenharMomento(st,it,etapa){
+  var p=plano(st), b=BELTS[st.faixa]||BELTS.branca, W=1080, H=1350, M=84, o=tela(W,H), x=o.x;
+  topoAluno(x,W,M,st,p,b,'Evolução');
+  var rot=['AULA CONCLUÍDA','VÍDEO APROVADO PELO SENSEI','CONFIRMADO EM AULA PELO SENSEI'][etapa];
+  x.fillStyle='#c9a46a'; x.font='600 25px '+SAN; sp(x,'6px'); x.fillText(rot,M,556); sp(x,'0px');
+  var partes=it.nome.split(' · '), l1=partes[0], l2=partes.slice(1).join(' · '), y=666, f=96;
+  x.font=f+'px '+SER; while(x.measureText(l1).width>W-2*M&&f>56){f-=4; x.font=f+'px '+SER;}
+  x.fillStyle='#f3ece6'; x.fillText(l1,M,y);
+  if(l2){ f=96; x.font='italic '+f+'px '+SER; while(x.measureText(l2).width>W-2*M&&f>50){f-=4; x.font='italic '+f+'px '+SER;}
+    y+=f+8; x.fillStyle='#e8735f'; x.fillText(l2,M,y); }
+  var m=st.marcas[it.id]||[0,0,0], by=y+110;
+  ['Assistiu','Vídeo','Em aula'].forEach(function(tt,i){ var cx=M+30+i*210; bola(x,cx,by,!!m[i],28);
+    x.font=(i===etapa?'600':'400')+' 27px '+SAN; x.fillStyle=i===etapa?'#f3ece6':'#b5a59f'; x.fillText(tt,cx+44,by+9); });
+  var py=H-300;
+  x.font='400 29px '+SAN; x.fillStyle='#b5a59f'; x.fillText('Rumo à '+p.nomeAlvo,M,py);
+  x.textAlign='right'; x.fillStyle='#f3ece6'; x.font='500 29px '+SAN; x.fillText(p.feito+' de '+p.total+' etapas',W-M,py); x.textAlign='left';
+  x.fillStyle='#2a1f22'; rr(x,M,py+22,W-2*M,14,7); x.fill();
+  if(p.feito>0){ x.fillStyle=p.falta===0?'#86b995':'#e8735f'; rr(x,M,py+22,Math.max(14,(W-2*M)*p.feito/p.total),14,7); x.fill(); }
+  rodape(x,W,H,M,dataBR(hoje()));
+  return o.c;
+}
+function desenharQuadro(){
+  var lista=ordenados(), W=1080, RH=150, H=420+lista.length*RH+200, M=84, o=tela(W,H), x=o.x;
+  cabecalho(x,M);
+  x.font='96px '+SER; x.fillStyle='#f3ece6'; x.fillText('Evolução da ',M,236); var w0=x.measureText('Evolução da ').width;
+  x.font='italic 96px '+SER; x.fillStyle='#e8735f'; x.fillText('turma',M+w0,236);
+  x.font='400 29px '+SAN; x.fillStyle='#b5a59f'; x.fillText('Etapas concluídas da matéria do próximo exame de faixa',M,300);
+  var y=372;
+  lista.forEach(function(st){
+    var p=plano(st), b=BELTS[st.faixa]||BELTS.branca, s=situacao(st);
+    x.strokeStyle='#3b2d30'; x.lineWidth=1; x.beginPath(); x.moveTo(M,y); x.lineTo(W-M,y); x.stroke();
+    x.fillStyle=b.cor; rr(x,M,y+30,12,RH-60,4); x.fill();
+    var f=44; x.font=f+'px '+SER; while(x.measureText(st.nome).width>W-2*M-300&&f>30){f-=2; x.font=f+'px '+SER;}
+    x.fillStyle='#f3ece6'; x.textAlign='left'; x.fillText(st.nome,M+40,y+64);
+    x.font='400 24px '+SAN; x.fillStyle='#b5a59f'; x.fillText(p?b.nome+' · rumo à '+p.nomeAlvo:b.nome+' · Kobu-do I concluído',M+40,y+100);
+    x.textAlign='right';
+    if(p){ x.font='52px '+SER; x.fillStyle=p.falta===0?'#86b995':'#f3ece6'; x.fillText(p.feito+'/'+p.total,W-M,y+68);
+      x.font='400 22px '+SAN; x.fillStyle=s.txt?(s.k==='aut'?'#86b995':'#c9a46a'):'#b5a59f'; x.fillText(s.txt?s.txt.toLowerCase():'etapas',W-M,y+100);
+      x.fillStyle='#2a1f22'; rr(x,M+40,y+118,W-2*M-40,10,5); x.fill();
+      if(p.feito>0){ x.fillStyle=p.falta===0?'#86b995':'#e8735f'; rr(x,M+40,y+118,Math.max(10,(W-2*M-40)*p.feito/p.total),10,5); x.fill(); } }
+    else { x.font='52px '+SER; x.fillStyle='#86b995'; x.fillText('✓',W-M,y+78); }
+    x.textAlign='left'; y+=RH;
+  });
+  x.strokeStyle='#3b2d30'; x.beginPath(); x.moveTo(M,y); x.lineTo(W-M,y); x.stroke();
+  rodape(x,W,H,M,'Atualizado em '+dataBR(state.atualizado));
+  return o.c;
+}
+
+/* ---------- compartilhar ---------- */
+function limpo(n){ return n.replace(/[^0-9A-Za-zÀ-ÿ ]/g,'').replace(/\s+/g,' ').trim(); }
+function compartilharTurma(){ janelaCompartilhar({titulo:'Compartilhar quadro da turma',gerar:function(){return {desc:'Resumo interno da turma, com todos os alunos lado a lado. Para o Sensei e a Kelly acompanharem.',alt:'Quadro de evolução da turma',txt:mensagemTurma(),arquivo:'Quadro da turma Kobu-do.png',tela:desenharQuadro()};}}); }
+function compartilharAluno(st){
+  var p=plano(st), comMarca=p?p.itens.filter(function(it){return nMarcas(st.marcas[it.id])>0;}):[];
+  var modelo=comMarca.length?'momento':'completa', controles=[], refazer=function(){};
+  var selItem=null, selEtapa=null, linha=null;
+  if(comMarca.length){
+    selItem=h('select',{id:'c-item'},comMarca.map(function(it){return h('option',{value:it.id,text:it.nome});}));
+    selEtapa=h('select',{id:'c-etapa'});
+    var encherEtapas=function(prefer){ var m=st.marcas[selItem.value]||[0,0,0], ops=[]; STAGES.forEach(function(sg,i){ if(m[i]) ops.push(h('option',{value:String(i),text:sg.longo})); });
+      selEtapa.replaceChildren.apply(selEtapa,ops); if(prefer!=null&&m[prefer]) selEtapa.value=String(prefer); else selEtapa.selectedIndex=ops.length-1; };
+    var ini=(ultimo&&ultimo.aluno===st.id&&nMarcas(st.marcas[ultimo.item])>0&&comMarca.some(function(it){return it.id===ultimo.item;}))?ultimo:null;
+    selItem.value=ini?ini.item:comMarca[comMarca.length-1].id; encherEtapas(ini?ini.etapa:null);
+    selItem.addEventListener('change',function(){encherEtapas(null); refazer();}); selEtapa.addEventListener('change',function(){refazer();});
+    var bM=h('button',{type:'button','aria-pressed':'true'},['Momento']), bC=h('button',{type:'button','aria-pressed':'false'},['Ficha completa']);
+    linha=h('div',{class:'two'},[h('label',{class:'field',for:'c-item'},['Matéria',selItem]),h('label',{class:'field',for:'c-etapa'},['Etapa',selEtapa])]);
+    var troca=function(mo){ modelo=mo; bM.setAttribute('aria-pressed',mo==='momento'?'true':'false'); bC.setAttribute('aria-pressed',mo==='completa'?'true':'false'); linha.hidden=mo!=='momento'; refazer(); };
+    bM.addEventListener('click',function(){troca('momento');}); bC.addEventListener('click',function(){troca('completa');});
+    controles=[h('div',{class:'segs'},[bM,bC]),linha];
+  }
+  janelaCompartilhar({titulo:'Compartilhar evolução',controles:controles,aoAbrir:function(f){refazer=f;},gerar:function(){
+    if(modelo==='momento'){ var it=null, e=+selEtapa.value; p.itens.forEach(function(i){ if(i.id===selItem.value) it=i; });
+      return {desc:'Uma conquista de '+st.nome+', para enviar no grupo. Dá para mandar junto com um trecho do vídeo do aluno.',alt:'Evolução de '+st.nome+': '+it.nome,txt:mensagemMomento(st,it,e),arquivo:'Evolucao '+limpo(st.nome)+' '+limpo(it.nome)+'.png',tela:desenharMomento(st,it,e)}; }
+    return {desc:'A ficha completa de '+st.nome+', com todas as matérias e o tempo de treino.',alt:'Ficha de evolução de '+st.nome,txt:mensagemCompleta(st),arquivo:'Ficha '+limpo(st.nome)+'.png',tela:desenharCartao(st)};
+  }});
+}
+function janelaCompartilhar(cfg){
+  var atual=null, blob=null, vez=0;
+  var desc=h('p',{class:'small'}), img=h('img',{class:'preview',alt:''}), aviso=h('p',{class:'small','aria-live':'polite'});
+  var salvarImg=h('button',{class:'btn primary wide',type:'button',disabled:true},['Preparando a imagem…']);
+  var ta=h('textarea',{id:'msg-compartilhar',readonly:true,rows:'6'});
+  var zap=h('a',{class:'btn',href:'https://wa.me/',target:'_blank',rel:'noopener'},['Abrir o WhatsApp']);
+  var copiar=h('button',{class:'btn',type:'button',onclick:function(){
+    var sel=function(){ta.focus(); ta.select(); aviso.textContent='Selecionei o texto: toque em Copiar no seu aparelho.';};
+    try{ navigator.clipboard.writeText(ta.value).then(function(){copiar.textContent='Mensagem copiada';},sel); }catch(e){ sel(); }
+  }},['Copiar mensagem']);
+  var sheet=h('div',{class:'sheet',role:'dialog','aria-label':cfg.titulo},[h('h3',{text:cfg.titulo})].concat(cfg.controles||[]).concat([
+    desc, img, salvarImg,
+    h('label',{class:'field',for:'msg-compartilhar'},['Ou envie como mensagem de texto',ta]),
+    h('div',{class:'actions inline'},[copiar,zap]), aviso,
+    h('button',{class:'btn ghost wide',type:'button',onclick:fechar},['Fechar'])]));
+  function refazer(){
+    var minha=++vez; atual=cfg.gerar(); blob=null;
+    desc.textContent=atual.desc; img.alt=atual.alt; ta.value=atual.txt; zap.href='https://wa.me/?text='+encodeURIComponent(atual.txt); copiar.textContent='Copiar mensagem';
+    try{ img.src=atual.tela.toDataURL('image/png'); img.style.aspectRatio=atual.tela.width+'/'+atual.tela.height; }catch(e){}
+    salvarImg.disabled=true;
+    atual.tela.toBlob(function(bl){ if(minha!==vez) return; blob=bl;
+      if(downloadsNs&&blob){ salvarImg.hidden=false; salvarImg.disabled=false; salvarImg.textContent='Salvar imagem'; }
+      else if(!window.claude&&blob){ salvarImg.hidden=false; salvarImg.disabled=false; salvarImg.textContent='Compartilhar ou salvar imagem'; }
+      else { salvarImg.hidden=true; aviso.textContent='Para guardar a imagem, segure o dedo sobre ela e escolha salvar ou compartilhar.'; }
+    },'image/png');
+  }
+  salvarImg.addEventListener('click',function(){
+    if(!blob) return;
+    if(!downloadsNs){ if(window.claude) return;
+      var arq=null; try{ arq=new File([blob],atual.arquivo,{type:'image/png'}); }catch(e){}
+      if(arq&&navigator.canShare&&navigator.canShare({files:[arq]})){ navigator.share({files:[arq]}).catch(function(){}); return; }
+      var u=URL.createObjectURL(blob), a=document.createElement('a'); a.href=u; a.download=atual.arquivo; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(u);},4000); aviso.textContent='Imagem salva no aparelho.'; return; }
+    downloadsNs.save({filename:atual.arquivo,data:blob}).then(function(){aviso.textContent='Imagem pronta. Agora é só enviar pelo WhatsApp.';},function(err){
+      var c=err&&err.code;
+      if(c==='declined') aviso.textContent='A imagem não foi salva.';
+      else if(c==='rate_limited') aviso.textContent='Espere um instante e toque de novo.';
+      else { salvarImg.hidden=true; aviso.textContent='Aqui não dá para salvar direto. Segure o dedo sobre a imagem e escolha salvar ou compartilhar.'; }
+    });
+  });
+  abrir(sheet);
+  if(cfg.aoAbrir) cfg.aoAbrir(refazer);
+  var fontes=(document.fonts&&document.fonts.load)?Promise.all(['104px "Instrument Serif"','italic 96px "Instrument Serif"','400 29px Inter','500 31px Inter','600 25px Inter'].map(function(f){return document.fonts.load(f).catch(function(){});})):Promise.resolve();
+  Promise.race([fontes,new Promise(function(r){setTimeout(r,2500);})]).then(refazer,refazer);
+}
+
+/* ---------- início ---------- */
+try{ var hh=sessionStorage.getItem('fichas-hash'); if(hh!=null){ sessionStorage.removeItem('fichas-hash'); if(hh&&!location.hash) location.hash=hh; } }catch(e){}
+render();
+var cl=window.claude;
+if(cl&&typeof cl.use==='function'){
+  cl.use('downloads').then(function(ns){downloadsNs=ns;},function(){});
+  Promise.all([cl.use('user').catch(function(){return null;}),cl.use('artifact').catch(function(){return null;})]).then(function(r){
+    var user=r[0]; artifactNs=r[1];
+    if(!user){ mode='demo'; render(); drawSavebar(); return; }
+    user.canEdit().then(function(ok){ mode=(ok&&artifactNs)?'sensei':(ok?'demo':'leitura'); render(); drawSavebar(); });
+  });
+} else { mode='demo'; render(); }
+})();
+</script>
+</body>
+</html>
